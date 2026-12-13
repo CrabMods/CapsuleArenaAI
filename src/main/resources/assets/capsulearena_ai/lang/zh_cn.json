@@ -1,0 +1,7 @@
+{
+  "capsulearena_ai.busy": "请在创造模式下离机并退出其他对局。",
+  "capsulearena_ai.unit": "请选择两台可用机体。",
+  "capsulearena_ai.space": "请面向宽阔平地后重试。",
+  "capsulearena_ai.failed": "请检查所选 AI 策略。",
+  "capsulearena_ai.started": "已开始对练。输入 /capsuleai stop 返回。"
+}

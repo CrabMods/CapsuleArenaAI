@@ -1,0 +1,25 @@
+{
+  "format": "combat-host-data",
+  "version": 1,
+  "id": "capsulearena_ai:pilot/easy",
+  "profile": "combatcontent:tactical-ai/1",
+  "data": {
+    "memoryMs": 0,
+    "strafeSwitchMs": 450,
+    "jumpMs": 600,
+    "jumpCooldownMs": 1500,
+    "repathMs": 700,
+    "maxLeadMs": 3000,
+    "boostReserve": 0.2,
+    "retreatFraction": 0.18,
+    "difficulty": "easy",
+    "targeting": "nearest",
+    "attackIntervalMs": 0,
+    "strafe": false,
+    "evade": false,
+    "jump": false,
+    "predict": false,
+    "transform": false,
+    "specials": "never"
+  }
+}

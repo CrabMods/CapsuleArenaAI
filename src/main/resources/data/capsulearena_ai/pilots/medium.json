@@ -1,0 +1,25 @@
+{
+  "format": "combat-host-data",
+  "version": 1,
+  "id": "capsulearena_ai:pilot/medium",
+  "profile": "combatcontent:tactical-ai/1",
+  "data": {
+    "memoryMs": 2500,
+    "strafeSwitchMs": 450,
+    "jumpMs": 600,
+    "jumpCooldownMs": 1500,
+    "repathMs": 700,
+    "maxLeadMs": 3000,
+    "boostReserve": 0.2,
+    "retreatFraction": 0.18,
+    "difficulty": "medium",
+    "targeting": "opportunity",
+    "attackIntervalMs": 600,
+    "strafe": true,
+    "evade": false,
+    "jump": false,
+    "predict": true,
+    "transform": true,
+    "specials": "defensive"
+  }
+}
