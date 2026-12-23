@@ -3,11 +3,11 @@ loaderVersion="[1,)"
 license="Apache-2.0"
 [[mods]]
 modId="capsulearena_ai"
-version="0.1.0-local.1"
+version="0.1.0"
 displayName="Capsule Arena AI"
 [[dependencies.capsulearena_ai]]
 modId="capsulearena"
 type="required"
-versionRange="[0.1.66-local.1,0.2)"
+versionRange="[0.1.66,0.2)"
 ordering="AFTER"
 side="BOTH"
