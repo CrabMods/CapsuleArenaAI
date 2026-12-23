@@ -32,6 +32,6 @@ The original decision pipeline, script interpreter callbacks and actor clocks ar
 
 ## Build
 
-Place this checkout beside `CapsuleArenaCombatPort` and run `./gradlew :CapsuleArenaAI:jar :CapsuleArenaAI:test` from the framework on Java 21. No Arena room implementation is required.
+Use Java 21. This repository builds on its own against the framework archive named by `framework_version` in `gradle.properties`. Put `capsulearena-<version>.jar` in `libs/`, or pass `-Pcapsulearena_jar=<path>`, then run `./gradlew build`. A framework checkout beside this one is also searched. No Arena room implementation is required.
 
 Code is distributed under Apache-2.0. See [NOTICE](NOTICE).

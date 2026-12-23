@@ -1,15 +1,47 @@
-plugins { id 'java-library' }
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.140' apply false
+}
 group = 'dev.capsulearena'
 version = '0.1.0-local.1'
 base.archivesName = 'capsulearena_ai'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories { mavenCentral() }
+
+if (project == rootProject) {
+    // Standalone checkout: NeoForge plus released module archives, no framework sources.
+    // Each archive comes from -P<mod id>_jar=..., libs/, or a sibling checkout's build output.
+    apply plugin: 'net.neoforged.moddev'
+    neoForge { version = neo_version }
+    def releasedJar = { String mod, String release, String sibling ->
+        def named = providers.gradleProperty(mod + '_jar').orNull
+        def name = "${mod}-${release}.jar"
+        def found = (named ? [file(named)] : [file("libs/$name"), file("../$sibling/build/libs/$name")]).find { it.isFile() }
+        if (found == null) throw new GradleException("Missing $name. Put it in libs/ or pass -P${mod}_jar=<path>.")
+        found
+    }
+    def core = releasedJar('capsulearena', framework_version, 'CapsuleArenaCombatPort')
+    // Libraries nested in the framework archive are on its public signatures.
+    def nested = zipTree(core).matching { include 'META-INF/jarjar/*.jar' }
+    dependencies {
+        compileOnly files(core)
+        compileOnly nested
+        testImplementation files(core)
+        testImplementation nested
+    }
+} else {
+    // Integration checkout beside the framework sources.
+    dependencies {
+        compileOnly rootProject.sourceSets.main.output
+        compileOnly files(rootProject.sourceSets.main.compileClasspath)
+        testImplementation rootProject.sourceSets.main.output
+        testImplementation files(rootProject.sourceSets.main.compileClasspath)
+        testRuntimeOnly project(':combat-runtime')
+    }
+}
 dependencies {
-    compileOnly rootProject.sourceSets.main.output
-    compileOnly files(rootProject.sourceSets.main.compileClasspath)
-    testImplementation rootProject.sourceSets.main.output
-    testImplementation files(rootProject.sourceSets.main.compileClasspath)
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'com.google.code.gson:gson:2.11.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
@@ -19,6 +51,3 @@ jar {
     from(files('LICENSE','NOTICE')) { into 'META-INF' }
     manifest { attributes 'Automatic-Module-Name':'dev.capsulearena.ai' }
 }
-
-
-dependencies { testRuntimeOnly project(':combat-runtime') }

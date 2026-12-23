@@ -8,6 +8,6 @@ displayName="Capsule Arena AI"
 [[dependencies.capsulearena_ai]]
 modId="capsulearena"
 type="required"
-versionRange="[0.1.65-local.1,0.2)"
+versionRange="[0.1.66-local.1,0.2)"
 ordering="AFTER"
 side="BOTH"

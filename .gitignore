@@ -93,3 +93,5 @@ repo
 /.vscode/
 /scripts/gametest_subset_research_inputs.ps1
 /capsulearena/
+# Released archives this module compiles against.
+/libs/
