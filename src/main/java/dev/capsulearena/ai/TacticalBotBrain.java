@@ -108,9 +108,14 @@ final class TacticalBotBrain {
         }
         boolean busy = attack != AttackState.IDLE && attack != AttackState.WEAPON_CHANGE;
         if (AttackFSM.isSpecialState(attack)) return record(PilotInput.NEUTRAL, sighting, visible, "active-attack");
-        if (attack == AttackState.LOCK_ON || attack == AttackState.MELEE_TRACKING || attack == AttackState.MELEE_ATTACK)
-            return record(new PilotInput(actor.getAttackFSM().getActiveSlot(),0,false,visible),
+        if (attack == AttackState.LOCK_ON || attack == AttackState.MELEE_TRACKING || attack == AttackState.MELEE_ATTACK) {
+            // Holding attack chains the next swing, so let go once the target has left this blade's range.
+            int blade = actor.getAttackFSM().getActiveSlot();
+            double reach = weapons.stream().filter(w -> w.slot() == blade).mapToDouble(TacticalAiPlanner.Weapon::range)
+                    .findFirst().orElse(0);
+            return record(new PilotInput(blade,0,false,visible && target.distance() <= reach),
                     sighting,visible,"active-melee");
+        }
         if (visible) aim(actor, liveTarget, sighting, selected);
         if (visible && !busy && policy.transform() && now >= nextTransformAt && shouldTransform(actor, target, selected)) {
             nextTransformAt = now + 500;
