@@ -19,6 +19,13 @@ In Creative mode, dismount and face an open, flat area. Choose two catalog IDs. 
 | 90002 | Reset Dragon | 重置神龙 |
 | 90003 | Corona | 封神骑士 |
 | 90004 | Kurohane | 黑羽女仆 |
+| 90011 | Prism Neko | 星棱双子 |
+| 90012 | Celadon Fan | 青瓷云扇 |
+| 90013 | Crimson Vesp | 猩红夜蜂 |
+| 90014 | Infinity Omni | 无穷圣环 |
+| 90015 | Crescent Codex | 新月秘典 |
+| 90016 | Pulse Wave | 重音脉冲 |
+| 90017 | Toast Scarf | 红围巾 |
 
 ## Practice with rooms / 联机对练
 
